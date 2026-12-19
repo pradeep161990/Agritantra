@@ -93,7 +93,7 @@ if view == "Command centre":
             st.subheader("Current followers versus target")
             st.echarts_chart(
                 {
-                    "tooltip": {"trigger": "axis", "valueFormatter": ",d"},
+                    "tooltip": {"trigger": "axis", "valueFormatter": "compact"},
                     "legend": {},
                     "dataset": {"source": follower_chart},
                     "xAxis": {"type": "category"},
@@ -111,7 +111,7 @@ if view == "Command centre":
             st.subheader("Annual content pipeline")
             st.echarts_chart(
                 {
-                    "tooltip": {"trigger": "axis", "valueFormatter": ",d"},
+                    "tooltip": {"trigger": "axis", "valueFormatter": "compact"},
                     "dataset": {"source": status_counts},
                     "xAxis": {"type": "category"},
                     "yAxis": {"type": "value"},
@@ -244,6 +244,32 @@ elif view == "Operating plan":
         columns=["Quarter", "Mission", "Work", "Outcome"],
     )
     st.table(plan, alt="Quarterly operating plan for the AgriTantra one-year growth programme")
+    st.subheader("Adobe production system")
+    st.info(
+        "Use the one-year Adobe benefit from Airtel as the primary editing and design system. "
+        "Do not buy another editing, thumbnail or avatar subscription until the exact Adobe "
+        "entitlement has been checked.",
+        title="Included software benefit",
+        icon=":material/redeem:",
+    )
+    st.table(
+        pd.DataFrame(
+            [
+                ["Adobe Express", "Thumbnails, carousels, brand templates and social graphics"],
+                ["Premiere Rush or Premiere Pro", "Long-video editing and five vertical cuts"],
+                ["Adobe Podcast Enhance", "Clean Godox microphone narration, if included"],
+                ["Adobe Firefly", "Supporting visuals and avatar backgrounds"],
+                ["Character Animator", "Reusable faceless presenter, if included"],
+                ["Lightroom", "Improve phone, DSLR and field photographs"],
+            ],
+            columns=["Adobe tool", "AgriTantra use"],
+        ),
+        alt="Adobe tools mapped to AgriTantra production tasks, subject to the Airtel plan entitlement",
+    )
+    st.caption(
+        "Record the benefit expiry date and future renewal price. Keep original project files in "
+        "Google Drive even when Creative Cloud storage is available."
+    )
     st.subheader("Sustainable weekly rhythm")
     st.markdown(
         """
@@ -252,6 +278,18 @@ elif view == "Operating plan":
 - **Saturday:** 4–5 hours for batch recording and field footage.
 - **Sunday:** 3–4 hours for editing, packaging and scheduling.
 - **Weekly limit:** approximately 11–13 hours, including one protected family evening.
+"""
+    )
+    st.subheader("Weekly Adobe workflow")
+    st.markdown(
+        """
+1. **Wednesday:** finish the script and visual storyboard.
+2. **Thursday:** record narration and clean the audio with the included Adobe tools.
+3. **Saturday:** capture original field, travel, DSLR, action-camera and drone footage.
+4. **Sunday morning:** edit the 8–12 minute master video.
+5. **Sunday afternoon:** reframe the master into five vertical clips and add captions.
+6. Create one thumbnail, one LinkedIn post and one reusable regional-language template.
+7. Export watermark-free files, archive them in Google Drive and schedule publication.
 """
     )
     st.subheader("Non-negotiable quality rules")

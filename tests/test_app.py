@@ -21,5 +21,6 @@ def test_app_switches_to_operating_plan() -> None:
 
     assert not app.exception
     assert app.header[0].value == "One-year operating plan"
-    assert len(app.table) == 1
+    assert len(app.table) == 2
+    assert "Adobe Express" in app.table[1].value.to_string()
 

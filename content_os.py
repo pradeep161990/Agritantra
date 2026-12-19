@@ -141,10 +141,13 @@ def seed_store(store: Store) -> None:
 
     if not store.budget.exists():
         rows = [
-            {"month": date.today().strftime("%Y-%m"), "category": "Avatar and tools", "planned": 2200, "actual": 0},
-            {"month": date.today().strftime("%Y-%m"), "category": "Travel and field production", "planned": 1500, "actual": 0},
-            {"month": date.today().strftime("%Y-%m"), "category": "Props and collaboration", "planned": 500, "actual": 0},
-            {"month": date.today().strftime("%Y-%m"), "category": "Storage and contingency", "planned": 800, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Adobe tools via Airtel benefit", "planned": 0, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Travel and field production", "planned": 1200, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Props and demonstrations", "planned": 800, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Collaborations", "planned": 700, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Storage and automation", "planned": 500, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Contingency", "planned": 800, "actual": 0},
+            {"month": date.today().strftime("%Y-%m"), "category": "Promotion of proven content only", "planned": 1000, "actual": 0},
         ]
         _write_csv(store.budget, rows, list(rows[0]))
 
