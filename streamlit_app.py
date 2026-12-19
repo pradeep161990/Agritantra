@@ -102,6 +102,7 @@ except OSError as error:
 content = load_csv(store.content)
 metrics = load_csv(store.metrics)
 budget = load_csv(store.budget)
+campaign = load_csv(store.campaign) if store.campaign.exists() else pd.DataFrame()
 latest = follower_snapshot(metrics)
 
 st.title("AgriTantra Content OS", anchor=False)
@@ -157,6 +158,15 @@ if view == "Command centre":
         hide_index=True,
         alt="The next six planned weekly AgriTantra episodes",
     )
+
+    if not campaign.empty:
+        st.subheader("Jagriti Yatra: next 14 days")
+        st.caption("Post-Yatra facilitator campaign · 20 December 2026 to 2 January 2027")
+        st.dataframe(
+            campaign[["date", "day", "content", "platform", "format", "status"]],
+            hide_index=True,
+            alt="Fourteen-day Jagriti Yatra post-journey content campaign",
+        )
 
 elif view == "Content pipeline":
     st.header("Content pipeline", anchor=False)

@@ -43,6 +43,10 @@ class Store:
         return self.root / "settings.json"
 
     @property
+    def campaign(self) -> Path:
+        return self.root / "jagriti_yatra_campaign.csv"
+
+    @property
     def generated(self) -> Path:
         return self.root / "generated"
 
@@ -85,8 +89,8 @@ def seed_store(store: Store) -> None:
 
     if not store.content.exists():
         topics = [
-            ("Why I am building AgriTantra alongside my job", "Mentoring and impact"),
-            ("Build a second career without resigning", "Career growth"),
+            ("Inside Jagriti Yatra: 15 days that changed how I see rural India", "Mentoring and impact"),
+            ("Seven entrepreneurship lessons from 8,000 km across India", "Entrepreneurship"),
             ("Five opportunities for rural youth", "Career growth"),
             ("Vermicompost business: cost and income", "Agriculture"),
             ("From agriculture to global programme leadership", "Mentoring and impact"),
