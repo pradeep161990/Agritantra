@@ -121,7 +121,7 @@ def seed_store(store: Store) -> None:
         _write_csv(store.content, rows, list(rows[0]))
 
     if not store.metrics.exists():
-        baselines = {"YouTube": 45, "Instagram": 50, "Facebook": 11, "LinkedIn": 2928}
+        baselines = {"YouTube": 45, "Instagram": 50, "Facebook": 11, "LinkedIn": 2934}
         rows = []
         today = date.today().isoformat()
         for platform, followers in baselines.items():
