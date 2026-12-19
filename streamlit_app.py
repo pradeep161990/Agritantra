@@ -18,6 +18,7 @@ from content_os import (
     make_store,
     save_dataframe,
 )
+from social_metrics import SocialMetric, collect_social_metrics
 
 
 st.set_page_config(page_title="AgriTantra Content OS", page_icon="🌱", layout="wide")
@@ -25,6 +26,44 @@ st.set_page_config(page_title="AgriTantra Content OS", page_icon="🌱", layout=
 
 def currency(value: float) -> str:
     return f"₹{value:,.0f}"
+
+
+def social_config() -> dict[str, dict[str, str]]:
+    try:
+        return {
+            section: {key: str(value) for key, value in st.secrets.get(section, {}).items()}
+            for section in ("youtube", "meta", "linkedin")
+        }
+    except (FileNotFoundError, OSError):
+        return {}
+
+
+@st.cache_data(ttl="15m", max_entries=4, show_spinner="Checking social platforms…")
+def live_social_metrics(config: dict[str, dict[str, str]]) -> list[SocialMetric]:
+    return collect_social_metrics(config)
+
+
+@st.fragment(run_every="30m")
+def follower_cards(fallback: dict[str, int], target: int) -> None:
+    live = {metric.platform: metric for metric in live_social_metrics(social_config())}
+    with st.container(horizontal=True):
+        for platform in PLATFORMS:
+            metric = live[platform]
+            followers = metric.followers if metric.followers is not None else fallback.get(platform, 0)
+            remaining = max(target - followers, 0)
+            st.metric(
+                platform,
+                f"{followers:,}",
+                f"{remaining:,} remaining",
+                delta_color="off",
+                border=True,
+                help=f"{metric.status}: {metric.detail}",
+            )
+    connected = sum(metric.status == "Connected" for metric in live.values())
+    st.caption(
+        f"Live connections: {connected}/4 · Automatically checks every 30 minutes · "
+        "Manual data is used when an API is not connected."
+    )
 
 
 if "data_root" not in st.session_state:
@@ -71,17 +110,7 @@ st.caption(f"Data root: {store.root.resolve()}")
 if view == "Command centre":
     current = dict(zip(latest["platform"], latest["followers"]))
     target = 30000
-    with st.container(horizontal=True):
-        for platform in PLATFORMS:
-            followers = int(current.get(platform, 0))
-            remaining = max(target - followers, 0)
-            st.metric(
-                platform,
-                f"{followers:,}",
-                f"{remaining:,} remaining",
-                delta_color="off",
-                border=True,
-            )
+    follower_cards({key: int(value) for key, value in current.items()}, target)
 
     status_counts = content.groupby("status").size().reindex(STATUSES, fill_value=0).reset_index()
     status_counts.columns = ["status", "items"]
